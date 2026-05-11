@@ -76,3 +76,51 @@ $(document).ready(function () {
     });
 
 });
+// SALVAR USUÁRIO
+$('#formUsuario').submit(function (e) {
+
+    e.preventDefault();
+
+    let id = $('#id').val();
+    let nome = $('#nome').val().trim();
+    let email = $('#email').val().trim();
+
+    if (nome === '' || email === '') {
+
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro',
+            text: 'Preencha todos os campos!'
+        });
+
+        return;
+    }
+
+    $.ajax({
+
+        url: 'salvar.php',
+        type: 'POST',
+
+        data: {
+            id: id,
+            nome: nome,
+            email: email
+        },
+
+        success: function () {
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Sucesso!',
+                text: 'Registro salvo com sucesso!'
+            }).then(() => {
+
+                location.reload();
+
+            });
+
+        }
+
+    });
+
+});

@@ -20,13 +20,15 @@ $usuarios = $db->query("
 
     <!-- DataTables Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-light">
 
 <div class="container mt-5">
 
-    <h3 class="mb-4">CRUD PHP + SQLite</h3>
+    <h3 class="mb-4">Painel administrativo</h3>
 
     <button class="btn btn-primary mb-3" id="btnNovo">
         + Novo Registro
